@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureWave — Offline Local Music Player for Android</title>
+  <meta
+    name="description"
+    content="PureWave is a 100% offline, ad-free local music player for Android featuring a 10-band equalizer with AutoEQ, precision playback speed (0.25x–2.00x), synced .lrc lyrics, ambient sounds, and minimal themes."
+  />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("purewave-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html" aria-label="PureWave Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h2" />
+            <path d="M6 8v8" />
+            <path d="M10 5v14" />
+            <path d="M14 9v6" />
+            <path d="M18 7v10" />
+            <path d="M22 12h-2" />
+          </svg>
+        </span>
+        <span>PureWave</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link hide-mobile" href="#features">Features</a>
+        <a class="nav-link hide-mobile" href="#install">How to Install</a>
+        <a class="nav-link" href="privacy.html">Privacy</a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>v1.0.0 &bull; Android &bull; 100% Offline</span>
+          </div>
+          <h1>Pure, distraction-free local music.</h1>
+          <p class="hero-lead">
+            PureWave is a minimal, offline-first music player for Android. Enjoy your local audio
+            library with a 10-band equalizer, AutoEQ profiles, precision playback speed, and synced
+            lyrics — with zero ads and zero tracking.
+          </p>
+          <div class="cta-group">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/delindennish/purewave-app/releases/download/v1.0.0/PureWave-v1.0.apk"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download APK (v1.0.0)</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/delindennish/purewave-app/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View All Releases</span>
+            </a>
+          </div>
+          <p class="hero-meta">
+            No account required &bull; Works completely offline &bull; Direct APK from GitHub Releases
+          </p>
+        </div>
+
+        <aside class="player-card" aria-label="PureWave interface preview">
+          <div class="player-top">
+            <span class="player-chip">LOCAL STORAGE</span>
+            <span class="player-chip">10-BAND EQ</span>
+          </div>
+          <div class="player-track">
+            <div class="album-art" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </div>
+            <div>
+              <div class="track-title">Midnight Rain (FLAC)</div>
+              <div class="track-artist">Synced .lrc lyrics ready</div>
+            </div>
+          </div>
+          <div class="eq-bars" aria-hidden="true">
+            <span class="eq-bar" style="height: 45%"></span>
+            <span class="eq-bar" style="height: 68%"></span>
+            <span class="eq-bar" style="height: 84%"></span>
+            <span class="eq-bar" style="height: 56%"></span>
+            <span class="eq-bar" style="height: 40%"></span>
+            <span class="eq-bar" style="height: 62%"></span>
+            <span class="eq-bar" style="height: 78%"></span>
+            <span class="eq-bar" style="height: 92%"></span>
+            <span class="eq-bar" style="height: 70%"></span>
+            <span class="eq-bar" style="height: 50%"></span>
+          </div>
+          <div class="player-stats">
+            <div class="stat-box">
+              <div class="stat-value">1.00x</div>
+              <div class="stat-label">Speed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">AutoEQ</div>
+              <div class="stat-label">Profile</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">0 Ads</div>
+              <div class="stat-label">Offline</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Designed for your local library</h2>
+          <p class="section-subtitle">
+            Every feature is built to run locally on your Android device — fast, private, and
+            focused on listening.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>100% Offline &amp; Zero Ads</h3>
+            <p>
+              Plays your local music without an internet connection, sign-ins, analytics, or
+              banner interruptions.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="2" y1="14" x2="6" y2="14" />
+                <line x1="10" y1="8" x2="14" y2="8" />
+                <line x1="18" y1="16" x2="22" y2="16" />
+              </svg>
+            </div>
+            <h3>10-Band Equalizer &amp; AutoEQ</h3>
+            <p>
+              Shape every frequency across 10 bands or apply AutoEQ headphone presets for balanced,
+              accurate sound.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>Precision Playback Speed (0.25x–2.00x)</h3>
+            <p>
+              Fine-tune playback speed from <span class="inline-code">0.25x</span> to
+              <span class="inline-code">2.00x</span> for music practice, podcasts, or relaxed
+              listening.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3>Synced <span class="inline-code">.lrc</span> Lyrics</h3>
+            <p>
+              Follow along in real time with time-synced <span class="inline-code">.lrc</span>
+              lyrics loaded directly from your device storage.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+                <path d="M2 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+                <path d="M2 7c2-3 4-3 6 0s4 3 6 0 4-3 6 0" />
+              </svg>
+            </div>
+            <h3>Built-in Relax &amp; Ambient Sounds</h3>
+            <p>
+              Unwind, study, or sleep with built-in ambient soundscapes ready whenever you need
+              calm focus — even offline.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
+            </div>
+            <h3>Curated Minimal Themes</h3>
+            <p>
+              Clean, low-glare themes crafted to keep album art and controls effortless to read day
+              or night.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How to Install</h2>
+          <p class="section-subtitle">
+            Install PureWave on your Android phone or tablet in under a minute.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Download the APK</h3>
+            <p>
+              Tap <strong>Download APK (v1.0.0)</strong> above to save
+              <span class="inline-code">PureWave-v1.0.apk</span> to your device.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Open in My Files / Files</h3>
+            <p>
+              Open <strong>Samsung My Files</strong> or <strong>Android Files</strong>, navigate to
+              <strong>Downloads</strong>, and tap the downloaded APK file.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Allow &amp; Install</h3>
+            <p>
+              If prompted, tap <strong>Settings</strong> and allow
+              <em>&ldquo;Install unknown apps&rdquo;</em> for your file manager, then tap
+              <strong>Install</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> PureWave. Offline Local Music Player for Android.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a
+          href="https://github.com/delindennish/purewave-app/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      var toggle = document.getElementById("theme-toggle");
+      if (!toggle) return;
+
+      toggle.addEventListener("click", function () {
+        var root = document.documentElement;
+        var current = root.getAttribute("data-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var isDark = current ? current === "dark" : prefersDark;
+        var next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("purewave-theme", next);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
